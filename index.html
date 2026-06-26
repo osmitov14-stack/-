@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Еда Без Вреда | ПП Меню</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      --accent-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      --orange-badge: linear-gradient(135deg, #ff9100 0%, #ff6d00 100%);
+      --bg-gradient: linear-gradient(180deg, #e8f5e9 0%, #f4f9f4 100%);
+      --card-bg: #ffffff;
+      --text-main: #1a252f;
+      --text-muted: #5a6b7c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      padding-bottom: 110px;
+    }
+
+    /* Шапка сайта с красивым размытием */
+    .header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+      padding: 25px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo-container {
+      width: 70px;
+      height: 70px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+      margin: 0 auto 10px;
+    }
+
+    .logo-container i {
+      color: white;
+      font-size: 32px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .instagram-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--primary-gradient);
+      padding: 6px 16px;
+      border-radius: 50px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Главный контейнер */
+    .container {
+      max-width: 480px;
+      margin: 20px auto 0;
+      padding: 0 12px;
+    }
+
+    /* Яркие блоки разделов */
+    .section-box {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(46, 125, 50, 0.05);
+      border: 1px solid rgba(46, 125, 50, 0.05);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1b5e20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      letter-spacing: 0.8px;
+    }
+
+    /* Карточки с картинками */
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #f0f4f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.1);
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Изображения блюд */
+    .card-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background-color: #eaeaea;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    /* Метки калорий */
+    .card-calories {
+      font-size: 11px;
+      color: white;
+      font-weight: 700;
+      background: var(--orange-badge);
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(255, 109, 0, 0.2);
+    }
+
+    .card-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed #e8f0e8;
+      padding-top: 12px;
+    }
+
+    .price-badge {
+      color: #2e7d32;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    /* Кнопка Добавить */
+    .add-btn {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(56, 239, 125, 0.3);
+      transition: 0.2s;
+    }
+
+    .add-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Нижняя кнопка заказа */
+    .fixed-action-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      background: linear-gradient(135deg, #25D366 0%, #1cbd55 100%);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 1000;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-container">
+      <i class="fa-solid fa-shrimp"></i>
+    </div>
+    <h1 class="title">Еда Без Вреда</h1>
+    <a href="https://instagram.com/eda_bez_vreda04" class="instagram-handle">
+      <i class="fa-brands fa-instagram"></i> @eda_bez_vreda04
+    </a>
+  </div>
+
+  <div class="container">
+    
+    <div class="section-box">
+      <div class="section-title">
+        <i class="fa-solid fa-basket-shopping"></i> ПП Рационы на 30 дней
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Рацион на месяц (до 1600 ккал)</div>
+            <span class="card-calories">до 1600 ккал</span>
+          </div>
+          <div class="card-text">Идеально для снижения веса без стресса. Полный набор: завтрак, обед, ужин и легкий перекус каждый день. Без сахара и трансжиров.</div>
+          <div class="card-footer">
+            <div class="price-badge">170 000 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> В корзину</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Рацион на месяц (от 1700 ккал)</div>
+            <span class="card-calories">от 1700 ккал</span>
+          </div>
+          <div class="card-text">Сбалансированное питание для поддержания веса и энергии. Отлично подходит при активном образе жизни и тренировках.</div>
+          <div class="card-footer">
+            <div class="price-badge">190 000 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">
+        <i class="fa-solid fa-pizza-slice"></i> Сочные ПП Пиццы
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80" alt="ПП Пеперони" class="card-image">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Пицца Пеперони</div>
+            <span class="card-calories">Light тесто</span>
+          </div>
+          <div class="card-text">Любимая классика в фитнес-формате. Натуральные пеперони, легкий сыр моцарелла и полезная безвредная основа.</div>
+          <div class="card-footer">
+            <div class="price-badge">3 900 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> Выбрать</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Сырный цыпленок" class="card-image">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Сырный цыпленок</div>
+            <span class="card-calories">Много белка</span>
+          </div>
+          <div class="card-text">Нежное диетическое филе цыпленка, ароматный легкий сыр и белый соус на основе греческого йогурта.</div>
+          <div class="card-footer">
+            <div class="price-badge">4 100 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> Выбрать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">
+        <i class="fa-solid fa-burger"></i> Мощные ПП Бургеры
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Бургер классик" class="card-image">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Бургер Классик</div>
+            <span class="card-calories">486 ккал</span>
+          </div>
+          <div class="card-text">Сочная домашняя котлета из постного мяса, свежие овощи и крафтовая полезная булочка (кето или чечевичная на выбор).</div>
+          <div class="card-footer">
+            <div class="price-badge">3 100 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> Выбрать</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=500&q=80" alt="Чикен бургер" class="card-image">
+        <div class="card-body">
+          <div class="card-header-flex">
+            <div class="card-title">Чикен Бургер</div>
+            <span class="card-calories">Low Fat</span>
+          </div>
+          <div class="card-text">Легкий и невероятно сытный бургер с нежной куриной котлетой, листьями салата и домашним ПП-соусом.</div>
+          <div class="card-footer">
+            <div class="price-badge">2 900 ₸</div>
+            <button class="add-btn"><i class="fa-solid fa-plus"></i> Выбрать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="https://wa.me/77022858442" class="fixed-action-btn">
+    <i class="fa-brands fa-whatsapp" style="font-size: 22px;"></i> Оформить заказ в WhatsApp
+  </a>
+
+</body>
+</html>
